@@ -1,0 +1,29 @@
+# 플래닝펫 (Planning Pet)
+
+> 할 일을 끝낼 때마다 경험치와 포인트를 받아 강아지나 고양이를 키우는 무료 일정 관리 데스크톱 앱. macOS(Apple 칩)와 Windows 설치 파일, 그 밖의 운영체제용 jar 파일을 받을 수 있다.
+
+- 사이트: https://planningpet.pages.dev/
+- 현재 버전: 1.0.1
+- 가격: 무료
+- 언어: 한국어
+
+## 무엇을 하나
+
+- 펫 고르기: 고양이나 강아지를 고르고 이름을 짓는다.
+- 홈: 오늘 할 일, 시각을 정한 일정, 기간 안에 끝낼 일을 보여 준다. 제목만 쓰고 Enter를 누르면 30분짜리 할 일로 들어간다.
+- 보상: 할 일이나 고정 일정을 끝내면 10포인트(하루 20번까지)와 경험치 10, 출석하면 20포인트. 경험치가 쌓이면 펫 레벨이 오른다.
+- 일정관리: 한 주 시간표, 시각 없는 할 일을 빈 시간에 넣는 자동 배치.
+- 나의 방: 포인트로 가구, 장식, 장난감을 사서 방을 꾸미고 펫에게 장신구를 입힌다.
+- 통계: 계획 달성률, 날짜별 완료 추이, 일정 유형별 달성률, 주간과 월간 요약.
+- 저장: 일정과 펫 정보는 내 컴퓨터의 데이터 폴더에 저장된다.
+
+## 다운로드
+
+- macOS(Apple 칩): https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/PlanningPet-1.0.1.dmg
+- Windows: https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/PlanningPet-1.0.1.msi
+- 그 밖의 운영체제와 Intel Mac(JDK 21 필요): https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/planning-pet-app.jar
+
+## 설치할 때
+
+- 서명하지 않은 앱이다. macOS에서 처음 열 때 막히면 시스템 설정의 "개인정보 보호 및 보안"에서 "그래도 열기"를 누른다.
+- Windows에서 "Windows의 PC 보호" 창이 뜨면 "추가 정보", "실행"을 누른다.
