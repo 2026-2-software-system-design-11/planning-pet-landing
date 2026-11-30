@@ -1,6 +1,9 @@
-# 플래닝펫 다운로드 랜딩 페이지 (`planning-pet-landing`)
+# 플래닝펫 공식 다운로드 사이트 (`planning-pet-landing`)
 
-[플래닝펫 (Planning Pet)](https://github.com/2026-2-software-system-design-11/planning-pet-app) 데스크톱 앱을 첫눈에 체험하고 바로 다운로드할 수 있도록 만든 정적 랜딩 페이지입니다.
+[플래닝펫 (Planning Pet)](https://github.com/2026-2-software-system-design-11/planning-pet-app) 데스크톱 앱을 첫눈에 체험하고 바로 다운로드할 수 있는 공식 랜딩 페이지입니다.
+
+- **라이브 주소 (Cloudflare Pages):** https://planningpet.pages.dev/
+- **설치 파일 원본:** [planning-pet-app Releases](https://github.com/2026-2-software-system-design-11/planning-pet-app/releases)
 
 ## 주요 특징
 
@@ -9,10 +12,14 @@
 - **실제 데스크톱 앱 화면 5종**: 홈, 주간 시간표 & 자동배치, 나의 방 & 꾸미기, 실천 통계, 반려동물 선택 화면을 탭으로 둘러볼 수 있습니다.
 - **한/영 전환 (`KR / EN`)** 및 **첫 실행 보안 경고 10초 해결 가이드** 제공.
 
-## 로컬 실행
+## 로컬 실행 & 배포
 
 빌드 단계가 없는 순수 정적 사이트입니다.
 
 ```bash
+# 로컬 미리보기
 python3 -m http.server 8000
+
+# Cloudflare Pages 배포
+npx wrangler pages deploy . --project-name=planningpet --branch=main
 ```
