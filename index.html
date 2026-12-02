@@ -3,48 +3,60 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>플래닝펫 (Planning Pet) — 할 일을 끝낼 때마다 책상 위 펫이 자라는 데스크톱 플래너</title>
+  <title>플래닝펫 (Planning Pet) — 할 일을 끝낼 때마다 책상 위 수채화 펫이 자라는 데스크톱 플래너</title>
   <meta
     name="description"
-    content="할 일을 끝내면 경험치와 포인트가 쌓이고, 나만의 강아지·고양이와 방이 자라는 무료 데스크톱 일정 관리 앱. macOS·Windows 무료 다운로드, Java 내장, 로그인 불필요."
+    content="웜 미니멀 데스크 플래너 플래닝펫. 자연어 빠른 추가와 빈 시간 자동 배치로 일정을 정리하고, 완료할 때마다 수채화 강아지·고양이와 나만의 방을 키워보세요. macOS·Windows 무료 다운로드, Java 내장, 로그인 없음."
   />
   <meta property="og:title" content="플래닝펫 — 할 일 하나 끝낼 때마다 책상 위 펫이 자란다" />
   <meta
     property="og:description"
-    content="체크박스 하나로 경험치 +10, 포인트 +10P. 작심삼일 끝내는 무료 데스크톱 일정 관리 앱."
+    content="자연어 빠른 추가·빈 시간 자동 배치, 수채화 펫과 나만의 방을 채우는 웜 미니멀 무료 데스크톱 플래너."
   />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://planningpet.pages.dev/" />
   <meta property="og:image" content="https://planningpet.pages.dev/assets/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="플래닝펫 — 할 일 하나 끝낼 때마다 책상 위 펫이 자란다" />
-  <meta name="twitter:description" content="일정을 끝내면 펫이 자라는 무료 데스크톱 플래너. macOS·Windows 바로 실행." />
+  <meta name="twitter:description" content="자연어 빠른 추가와 수채화 펫이 함께하는 웜 미니멀 무료 데스크톱 플래너. macOS·Windows 바로 실행." />
   <meta name="twitter:image" content="https://planningpet.pages.dev/assets/og.png" />
   <link rel="canonical" href="https://planningpet.pages.dev/" />
   <link rel="icon" type="image/png" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 
-  <!-- Fonts: Pretendard + Jua/Nunito for warm playful consumer feel -->
+  <!-- Structured Data (SEO / GEO) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "플래닝펫 (Planning Pet)",
+    "applicationCategory": "ProductivityApplication",
+    "operatingSystem": "macOS, Windows, Linux",
+    "softwareVersion": "1.0.1",
+    "url": "https://planningpet.pages.dev/",
+    "image": "https://planningpet.pages.dev/assets/og.png",
+    "description": "할 일을 끝내면 경험치와 포인트가 쌓이고, 살아 움직이는 수채화 강아지·고양이와 나만의 방을 키우는 웜 미니멀 데스크톱 일정 관리 앱.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "KRW"
+    }
+  }
+  </script>
+
+  <!-- Font: Pretendard (matches desktop app typography) -->
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     rel="stylesheet"
     href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
   />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&display=swap"
-    rel="stylesheet"
-  />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Decorative floating clouds background -->
-  <div class="sky-backdrop" aria-hidden="true">
-    <div class="cloud cloud-1"></div>
-    <div class="cloud cloud-2"></div>
-    <div class="cloud cloud-3"></div>
-    <div class="sun-glow"></div>
+  <!-- Warm Minimal Desk Ambient Backdrop -->
+  <div class="desk-backdrop" aria-hidden="true">
+    <div class="desk-glow desk-glow-warm"></div>
+    <div class="desk-glow desk-glow-paper"></div>
   </div>
 
   <!-- Top Navigation -->
@@ -60,7 +72,7 @@
 
       <nav class="header-nav" aria-label="주요 메뉴">
         <a href="#preview" data-i18n="navPreview">실제 화면</a>
-        <a href="#loop" data-i18n="navHow">성장 방식</a>
+        <a href="#loop" data-i18n="navHow">핵심 기능</a>
         <a href="#downloads" data-i18n="navDownload">설치 파일</a>
         <a
           href="https://github.com/2026-2-software-system-design-11/planning-pet-app"
@@ -107,8 +119,8 @@
           </h1>
 
           <p class="hero-desc" data-i18n="heroDesc">
-            작심삼일로 끝나는 체크리스트는 이제 그만. 일정을 끝내면 <strong>경험치와 포인트</strong>가 쌓이고,
-            나만의 <strong>강아지·고양이</strong>와 <strong>방</strong>이 매일 채워지는 데스크톱 플래너예요.
+            눈이 편안한 <strong>웜 미니멀 데스크</strong> 플래너. <em>“내일 오후 3시 회의”</em>처럼 적어 바로 등록하고,
+            할 일을 끝낼 때마다 살아 움직이는 <strong>수채화 강아지·고양이</strong>와 <strong>나만의 방</strong>을 키워보세요.
           </p>
 
           <!-- Primary Download Box -->
@@ -119,9 +131,7 @@
               href="https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/PlanningPet-1.0.1.dmg"
               data-download-trigger="auto"
             >
-              <span class="btn-os-icon" id="hero-os-icon" aria-hidden="true">
-                <!-- Filled dynamically by OS detection -->
-              </span>
+              <span class="btn-os-icon" id="hero-os-icon" aria-hidden="true"></span>
               <span class="btn-label-group">
                 <span class="btn-main-text" id="hero-download-label">macOS용 무료 다운로드</span>
                 <span class="btn-sub-text" id="hero-download-meta">PlanningPet-1.0.1.dmg · 80.1 MB · 바로 실행</span>
@@ -177,12 +187,12 @@
             </li>
             <li>
               <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd"/></svg>
-              <span data-i18n="trust3">오프라인 로컬 저장</span>
+              <span data-i18n="trust3">오프라인 SQLite 로컬 저장</span>
             </li>
           </ul>
         </div>
 
-        <!-- Right Column: THE KILLER HOOK — Interactive Mini Planning Pet -->
+        <!-- Right Column: Interactive Living Watercolor Planning Pet -->
         <div class="hero-playground">
           <div class="playground-card" id="pet-playground">
             <!-- Confetti / Floating Reward Layer -->
@@ -209,29 +219,30 @@
               </div>
             </div>
 
-            <!-- Sunlit Meadow Pet Stage -->
+            <!-- Warm Studio Pet Stage (Real Watercolor Rig Art!) -->
             <div class="pet-stage" id="pet-stage">
-              <div class="stage-clouds" aria-hidden="true"></div>
+              <div class="stage-hill-far" aria-hidden="true"></div>
               <div class="stage-hill" aria-hidden="true"></div>
 
-              <!-- Unlocked mini room items pop in here as user checks tasks! -->
-              <div class="stage-prop prop-plant" id="prop-plant" aria-hidden="true">
-                <svg viewBox="0 0 56 64" width="46" height="52">
-                  <ellipse cx="28" cy="56" rx="14" ry="5" fill="#77b86e" opacity="0.35" />
-                  <path d="M18 36h20l-3 20H21l-3-20Z" fill="#e5834b" stroke="#4a3222" stroke-width="2.6" stroke-linejoin="round" />
-                  <rect x="15" y="31" width="26" height="7" rx="3" fill="#f0975e" stroke="#4a3222" stroke-width="2.6" />
-                  <path d="M28 31 C20 25 14 15 21 10 C27 14 28 24 28 31 Z" fill="#52c179" stroke="#4a3222" stroke-width="2.4" stroke-linejoin="round" />
-                  <path d="M28 31 C36 24 43 16 37 9 C30 13 28 24 28 31 Z" fill="#68d68d" stroke="#4a3222" stroke-width="2.4" stroke-linejoin="round" />
-                  <path d="M28 31 C25 18 27 8 28 5 C31 10 31 20 28 31 Z" fill="#3eb269" stroke="#4a3222" stroke-width="2.4" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div class="stage-prop prop-toy" id="prop-toy" aria-hidden="true">
-                <svg viewBox="0 0 52 44" width="42" height="36">
-                  <ellipse cx="26" cy="37" rx="15" ry="4" fill="#77b86e" opacity="0.35" />
-                  <circle cx="26" cy="21" r="14" fill="#5ca8f6" stroke="#4a3222" stroke-width="2.6" />
-                  <path d="M16 14c6 2 14 2 20 0M14 22c7 3 17 3 24 0M17 29c5 2 13 2 18 0" fill="none" stroke="#2c6eb8" stroke-width="2.2" stroke-linecap="round" />
-                </svg>
-              </div>
+              <!-- Real Watercolor Room Props pop in as tasks are checked -->
+              <img
+                src="assets/prop-plant.webp"
+                alt=""
+                class="stage-prop prop-plant"
+                id="prop-plant"
+                width="48"
+                height="48"
+                aria-hidden="true"
+              />
+              <img
+                src="assets/prop-yarn.webp"
+                alt=""
+                class="stage-prop prop-toy"
+                id="prop-toy"
+                width="38"
+                height="38"
+                aria-hidden="true"
+              />
 
               <!-- Pet Avatar + Info Split -->
               <div class="stage-content">
@@ -242,143 +253,72 @@
                   aria-label="펫 쓰다듬기"
                   title="클릭해서 쓰다듬어 보세요!"
                 >
-                  <!-- Hand-crafted SVG matching real Planning Pet art style -->
-                  <!-- DOG SVG -->
-                  <svg class="pet-svg pet-svg-dog is-visible" viewBox="0 0 180 175" width="142" height="138" aria-hidden="true">
-                    <!-- Soft ground shadow -->
-                    <ellipse cx="90" cy="156" rx="48" ry="10" fill="#6cb468" opacity="0.32" />
-                    <!-- Tail (wagging) -->
-                    <g class="pet-tail">
-                      <path d="M132 130 Q158 115 152 98 Q144 90 136 105 Q132 115 128 124 Z" fill="#f7c873" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                    </g>
-                    <!-- Body -->
-                    <path d="M52 108 Q48 152 65 154 L115 154 Q132 152 128 108 Z" fill="#fff1cc" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                    <!-- Belly highlight -->
-                    <ellipse cx="90" cy="134" rx="22" ry="15" fill="#fff9e8" />
-                    <!-- Front Paws -->
-                    <path d="M62 140 Q62 156 75 156 Q84 156 84 142" fill="#ffe8b3" stroke="#4a3222" stroke-width="4.2" stroke-linecap="round" />
-                    <path d="M96 142 Q96 156 105 156 Q118 156 118 140" fill="#ffe8b3" stroke="#4a3222" stroke-width="4.2" stroke-linecap="round" />
-                    <line x1="70" y1="149" x2="70" y2="155" stroke="#4a3222" stroke-width="3" stroke-linecap="round" />
-                    <line x1="77" y1="149" x2="77" y2="155" stroke="#4a3222" stroke-width="3" stroke-linecap="round" />
-                    <line x1="103" y1="149" x2="103" y2="155" stroke="#4a3222" stroke-width="3" stroke-linecap="round" />
-                    <line x1="110" y1="149" x2="110" y2="155" stroke="#4a3222" stroke-width="3" stroke-linecap="round" />
-                    <!-- Mint Collar & Gold Bell -->
-                    <path d="M58 108 Q90 123 122 108 L120 118 Q90 132 60 118 Z" fill="#23b38c" stroke="#4a3222" stroke-width="3.8" stroke-linejoin="round" />
-                    <circle cx="90" cy="123" r="8" fill="#f9c836" stroke="#4a3222" stroke-width="3.4" />
-                    <circle cx="88" cy="121" r="2" fill="#fff6c7" />
-
-                    <!-- Head Group -->
-                    <g class="pet-head">
-                      <!-- Floppy Ears -->
-                      <path class="pet-ear-l" d="M46 56 Q24 62 24 94 Q25 112 39 110 Q52 107 52 80 Z" fill="#f5c068" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                      <path class="pet-ear-r" d="M134 56 Q156 62 156 94 Q155 112 141 110 Q128 107 128 80 Z" fill="#f5c068" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                      <!-- Head Shape -->
-                      <rect x="44" y="42" width="92" height="72" rx="38" fill="#fff1cc" stroke="#4a3222" stroke-width="4.5" />
-                      <!-- Forehead shine -->
-                      <ellipse cx="70" cy="55" rx="10" ry="5" fill="#ffffff" opacity="0.65" transform="rotate(-15 70 55)" />
-                      <!-- Rosy Cheeks -->
-                      <ellipse cx="60" cy="88" rx="9" ry="5.5" fill="#ffa8a8" opacity="0.72" />
-                      <ellipse cx="120" cy="88" rx="9" ry="5.5" fill="#ffa8a8" opacity="0.72" />
-                      <!-- Eyes (normal happy arcs) -->
-                      <g class="pet-eyes-normal">
-                        <path d="M63 77 Q70 68 77 77" fill="none" stroke="#4a3222" stroke-width="4.4" stroke-linecap="round" />
-                        <path d="M103 77 Q110 68 117 77" fill="none" stroke="#4a3222" stroke-width="4.4" stroke-linecap="round" />
-                      </g>
-                      <!-- Eyes (super excited) -->
-                      <g class="pet-eyes-excited">
-                        <path d="M62 78 L70 70 L78 78" fill="none" stroke="#4a3222" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M102 78 L110 70 L118 78" fill="none" stroke="#4a3222" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-                      </g>
-                      <!-- Nose & Smiling Mouth -->
-                      <ellipse cx="90" cy="83" rx="6" ry="4.5" fill="#4a3222" />
-                      <ellipse cx="88.5" cy="81.8" rx="1.8" ry="1.1" fill="#ffffff" opacity="0.55" />
-                      <path d="M81 91 Q90 104 99 91 Z" fill="#d96b6b" stroke="#4a3222" stroke-width="3.6" stroke-linejoin="round" />
-                      <path d="M84 95 Q90 99 96 95" fill="none" stroke="#ff9c9c" stroke-width="2.5" stroke-linecap="round" />
-
-                      <!-- Level-up Crown (appears on Lv.2!) -->
-                      <g class="pet-crown" id="dog-crown">
-                        <path d="M68 42 L64 20 L80 31 L90 14 L100 31 L116 20 L112 42 Z" fill="#ffd147" stroke="#4a3222" stroke-width="3.8" stroke-linejoin="round" />
-                        <circle cx="90" cy="31" r="4" fill="#ff7373" />
-                        <circle cx="76" cy="34" r="2.6" fill="#29c79b" />
-                        <circle cx="104" cy="34" r="2.6" fill="#29c79b" />
-                      </g>
-                    </g>
-
-                    <!-- Sparkles near head -->
-                    <g class="pet-sparkles" fill="#f9c23c">
-                      <path d="M144 38 L153 31" stroke="#f9c23c" stroke-width="3.5" stroke-linecap="round" />
-                      <path d="M148 48 L158 46" stroke="#f9c23c" stroke-width="3.5" stroke-linecap="round" />
-                    </g>
-                  </svg>
-
-                  <!-- CAT SVG -->
-                  <svg class="pet-svg pet-svg-cat" viewBox="0 0 180 175" width="142" height="138" aria-hidden="true">
-                    <ellipse cx="90" cy="156" rx="48" ry="10" fill="#6cb468" opacity="0.32" />
-                    <!-- Curved Cat Tail -->
-                    <g class="pet-tail">
-                      <path d="M52 146 Q25 142 26 112 Q27 96 38 98 Q46 100 42 115 Q40 132 54 134 Z" fill="#8f97a3" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                    </g>
-                    <!-- Body -->
-                    <path d="M54 108 Q50 152 66 154 L114 154 Q130 152 126 108 Z" fill="#ffffff" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                    <!-- Grey Patch -->
-                    <path d="M54 114 Q70 116 74 136 Q66 150 56 146 Z" fill="#9ba3af" />
-                    <!-- Front Paws -->
-                    <path d="M64 140 Q64 156 76 156 Q84 156 84 142" fill="#f6f7f9" stroke="#4a3222" stroke-width="4.2" stroke-linecap="round" />
-                    <path d="M96 142 Q96 156 104 156 Q116 156 116 140" fill="#f6f7f9" stroke="#4a3222" stroke-width="4.2" stroke-linecap="round" />
-                    <!-- Collar -->
-                    <path d="M58 108 Q90 123 122 108 L120 118 Q90 132 60 118 Z" fill="#23b38c" stroke="#4a3222" stroke-width="3.8" stroke-linejoin="round" />
-                    <circle cx="90" cy="123" r="7.5" fill="#f9c836" stroke="#4a3222" stroke-width="3.4" />
-
-                    <!-- Head Group -->
-                    <g class="pet-head">
-                      <!-- Pointy Cat Ears -->
-                      <path d="M50 64 L46 28 L76 47 Z" fill="#8f97a3" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                      <path d="M55 56 L53 38 L69 49 Z" fill="#ffb8c2" />
-                      <path d="M130 64 L134 28 L104 47 Z" fill="#8f97a3" stroke="#4a3222" stroke-width="4.5" stroke-linejoin="round" />
-                      <path d="M125 56 L127 38 L111 49 Z" fill="#ffb8c2" />
-                      <!-- Head -->
-                      <rect x="44" y="44" width="92" height="70" rx="35" fill="#ffffff" stroke="#4a3222" stroke-width="4.5" />
-                      <!-- Grey Forehead Markings -->
-                      <path d="M46 66 Q56 44 84 44 Q74 62 56 70 Z" fill="#9ba3af" />
-                      <path d="M134 66 Q124 44 96 44 Q106 62 124 70 Z" fill="#9ba3af" />
-                      <!-- Whiskers -->
-                      <g stroke="#4a3222" stroke-width="3" stroke-linecap="round">
-                        <line x1="34" y1="81" x2="48" y2="83" />
-                        <line x1="33" y1="90" x2="48" y2="89" />
-                        <line x1="146" y1="81" x2="132" y2="83" />
-                        <line x1="147" y1="90" x2="132" y2="89" />
-                      </g>
-                      <!-- Rosy Cheeks -->
-                      <ellipse cx="62" cy="89" rx="9" ry="5" fill="#ffa8b6" opacity="0.78" />
-                      <ellipse cx="118" cy="89" rx="9" ry="5" fill="#ffa8b6" opacity="0.78" />
-                      <!-- Eyes -->
-                      <g class="pet-eyes-normal">
-                        <path d="M64 78 Q71 69 78 78" fill="none" stroke="#4a3222" stroke-width="4.4" stroke-linecap="round" />
-                        <path d="M102 78 Q109 69 116 78" fill="none" stroke="#4a3222" stroke-width="4.4" stroke-linecap="round" />
-                      </g>
-                      <g class="pet-eyes-excited">
-                        <path d="M63 79 L71 71 L79 79" fill="none" stroke="#4a3222" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-                        <path d="M101 79 L109 71 L117 79" fill="none" stroke="#4a3222" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" />
-                      </g>
-                      <!-- Cute Cat Mouth (w) -->
-                      <polygon points="87,82 93,82 90,86" fill="#ff909f" />
-                      <path d="M80 90 Q85 96 90 90 Q95 96 100 90" fill="none" stroke="#4a3222" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
-
-                      <!-- Level-up Crown -->
-                      <g class="pet-crown" id="cat-crown">
-                        <path d="M69 44 L65 22 L80 33 L90 16 L100 33 L115 22 L111 44 Z" fill="#ffd147" stroke="#4a3222" stroke-width="3.8" stroke-linejoin="round" />
-                        <circle cx="90" cy="33" r="4" fill="#ff7373" />
-                        <circle cx="76" cy="36" r="2.6" fill="#29c79b" />
-                        <circle cx="104" cy="36" r="2.6" fill="#29c79b" />
-                      </g>
-                    </g>
-                  </svg>
+                  <span class="pet-sparkle-ring" aria-hidden="true"></span>
+                  <span class="pet-rig-wrap" id="pet-rig-wrap">
+                    <!-- Real Watercolor Dog Rig States -->
+                    <img
+                      src="assets/pet-dog-idle.webp"
+                      alt="수채화 강아지 콩이"
+                      class="pet-rig-img is-active"
+                      data-sprite="dog-idle"
+                      width="146"
+                      height="146"
+                    />
+                    <img
+                      src="assets/pet-dog-happy.webp"
+                      alt=""
+                      class="pet-rig-img"
+                      data-sprite="dog-happy"
+                      width="146"
+                      height="146"
+                      aria-hidden="true"
+                    />
+                    <img
+                      src="assets/pet-dog-lv2.webp"
+                      alt=""
+                      class="pet-rig-img"
+                      data-sprite="dog-lv2"
+                      width="146"
+                      height="146"
+                      aria-hidden="true"
+                    />
+                    <!-- Real Watercolor Cat Rig States -->
+                    <img
+                      src="assets/pet-cat-idle.webp"
+                      alt="수채화 고양이 나비"
+                      class="pet-rig-img"
+                      data-sprite="cat-idle"
+                      width="146"
+                      height="146"
+                    />
+                    <img
+                      src="assets/pet-cat-happy.webp"
+                      alt=""
+                      class="pet-rig-img"
+                      data-sprite="cat-happy"
+                      width="146"
+                      height="146"
+                      aria-hidden="true"
+                    />
+                    <img
+                      src="assets/pet-cat-lv2.webp"
+                      alt=""
+                      class="pet-rig-img"
+                      data-sprite="cat-lv2"
+                      width="146"
+                      height="146"
+                      aria-hidden="true"
+                    />
+                  </span>
                 </button>
 
                 <!-- Level, XP Bar & Speech Bubble -->
                 <div class="pet-hud">
                   <div class="pet-name-row">
-                    <span class="pet-name-label" id="pg-pet-name">콩이</span>
+                    <div class="pet-name-group">
+                      <span class="pet-name-label" id="pg-pet-name">콩이</span>
+                      <span class="pet-species-tag" id="pg-pet-species">강아지</span>
+                    </div>
                     <span class="level-badge" id="pg-level-badge">Lv. 1</span>
                   </div>
 
@@ -394,13 +334,13 @@
 
                   <div class="speech-bubble" id="pg-speech">
                     <span class="speech-heart" aria-hidden="true">♥</span>
-                    <span id="pg-speech-text">아래 할 일을 하나만 체크해 볼래? 내가 크는 걸 보여줄게!</span>
+                    <span id="pg-speech-text">아래 할 일을 체크하거나 직접 적어 볼래? 내가 크는 걸 보여줄게!</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Interactive Mini Checklist (THE DOPAMINE HOOK) -->
+            <!-- Interactive Mini Checklist + Live Natural Language Quick-Add -->
             <div class="pg-tasks">
               <div class="pg-tasks-header">
                 <span class="try-badge" data-i18n="tryBadge">⚡ 지금 바로 체험해 보세요</span>
@@ -436,10 +376,29 @@
                 </label>
               </div>
 
+              <!-- Live Natural Language Quick-Add Demo -->
+              <form class="pg-quick-form" id="pg-quick-form" autocomplete="off">
+                <div class="pg-quick-input-wrap">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M13.5 3.5a2.1 2.1 0 0 1 3 3L7 16l-4 1 1-4 9.5-9.5Z" />
+                  </svg>
+                  <input
+                    type="text"
+                    id="pg-quick-input"
+                    class="pg-quick-input"
+                    maxlength="48"
+                    placeholder="예: 내일 오후 3시 팀 회의 (Enter)"
+                    aria-label="자연어로 할 일 빠르게 추가해보기"
+                  />
+                </div>
+                <button type="submit" class="pg-quick-btn" data-i18n="quickAddBtn">추가</button>
+              </form>
+              <div class="pg-quick-preview" id="pg-quick-preview" aria-live="polite"></div>
+
               <!-- Level-Up Adopt Nudge (unlocks when user hits Lv.2) -->
               <div class="adopt-nudge" id="adopt-nudge" hidden>
                 <div class="adopt-nudge-text">
-                  <strong data-i18n="adoptTitle">🎉 Lv.2 달성! 왕관 & 화분 획득!</strong>
+                  <strong data-i18n="adoptTitle">🎉 Lv.2 달성! 수채화 왕관 & 방 아이템 획득!</strong>
                   <span data-i18n="adoptSub">브라우저를 닫으면 사라져요 — 지금 내 컴퓨터로 데려가세요.</span>
                 </div>
                 <a
@@ -456,10 +415,10 @@
         </div>
       </div>
 
-      <!-- Bottom grassy hill separator -->
-      <div class="hero-meadow-curve" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" preserveAspectRatio="none">
-          <path d="M0,48 C320,92 640,4 960,44 C1180,70 1340,56 1440,36 L1440,80 L0,80 Z" fill="#ffffff" />
+      <!-- Subtle paper transition curve -->
+      <div class="hero-curve" aria-hidden="true">
+        <svg viewBox="0 0 1440 60" preserveAspectRatio="none">
+          <path d="M0,36 C360,64 1080,6 1440,34 L1440,60 L0,60 Z" fill="#fffdf9" />
         </svg>
       </div>
     </section>
@@ -469,9 +428,9 @@
       <div class="container">
         <div class="section-head">
           <span class="section-eyebrow" data-i18n="previewEyebrow">실제 데스크톱 앱 화면</span>
-          <h2 class="section-title" data-i18n="previewTitle">사진 한 장으로 확인하는 플래닝펫의 하루</h2>
+          <h2 class="section-title" data-i18n="previewTitle">웜 미니멀 데스크로 새로워진 플래닝펫</h2>
           <p class="section-desc" data-i18n="previewDesc">
-            복잡한 설정 없이 켜자마자 10초 만에 일정을 적고, 펫과 함께 성장하는 다섯 가지 화면.
+            눈이 편안한 아이보리 종이 톤, 단축키(⌘K · ⌘N · ⌘1–5), 살아 움직이는 수채화 펫까지 다섯 가지 실제 화면으로 확인하세요.
           </p>
         </div>
 
@@ -508,14 +467,14 @@
               <span class="dot-g"></span>
             </div>
             <div class="chrome-title" id="window-title">플래닝펫 — 홈 대시보드</div>
-            <div class="chrome-badge">v1.0.1 Desktop</div>
+            <div class="chrome-badge"><span data-version-badge>v1.0.1</span> Desktop</div>
           </div>
 
           <div class="window-body">
             <img
               id="showcase-img"
               src="assets/home.webp"
-              alt="플래닝펫 홈 대시보드: 반려동물 카드, 월간 캘린더, 오늘의 할 일 목록"
+              alt="플래닝펫 웜 미니멀 홈 대시보드: 수채화 반려동물 카드, 월간 달력, 빠른 필터와 자연어 빠른 추가"
               width="1280"
               height="800"
               loading="eager"
@@ -524,7 +483,7 @@
 
           <div class="window-caption">
             <p id="showcase-caption">
-              오늘의 할 일, 월간 달력, 연속 출석 보너스(+20P), 펫의 말풍선까지 한눈에 보고 Enter 하나로 바로 추가하세요.
+              남은 할 일 요약, 원클릭 필터(전체·미완료·마감 임박), 15/30/60분 시간 칩과 자연어 빠른 추가(⌘K)로 오늘 계획을 3초 만에 정리하세요.
             </p>
             <a
               href="#downloads"
@@ -539,57 +498,57 @@
       </div>
     </section>
 
-    <!-- ==================== 3-STEP DOPAMINE LOOP ==================== -->
+    <!-- ==================== 3-STEP PRODUCTIVITY & GROWTH LOOP ==================== -->
     <section class="loop-section" id="loop">
       <div class="container">
         <div class="section-head">
-          <span class="section-eyebrow" data-i18n="loopEyebrow">왜 끝까지 쓰게 될까요?</span>
-          <h2 class="section-title" data-i18n="loopTitle">체크하고, 보상받고, 꾸미는 3단계 루프</h2>
+          <span class="section-eyebrow" data-i18n="loopEyebrow">왜 매일 켜게 될까요?</span>
+          <h2 class="section-title" data-i18n="loopTitle">자연어로 적고, 자동 배치하고, 수채화 펫과 자라는 3단계</h2>
         </div>
 
         <div class="loop-grid">
           <article class="loop-card">
             <div class="loop-step">01</div>
             <div class="loop-icon-wrap mint">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="3" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
                 <path d="m9 15 2 2 4-4" />
               </svg>
             </div>
-            <h3 data-i18n="loop1Title">3초 입력 & 빈 시간 자동 배치</h3>
+            <h3 data-i18n="loop1Title">자연어 빠른 추가 & 자동 배치</h3>
             <p data-i18n="loop1Desc">
-              제목만 쓰고 Enter로 끝. 시간이 애매한 할 일은 <strong>‘자동 배치’</strong> 버튼 한 번으로
-              수업·고정 일정 사이 빈 시간표에 딱 맞게 꽂아줘요.
+              <strong>“내일 오후 3시 팀 회의”</strong>처럼 적고 Enter만 누르면 날짜와 시각을 자동으로 읽어요.
+              시각 없는 할 일은 <strong>‘자동 배치’</strong>로 펫이 고민한 뒤 빈 시간표에 딱 맞게 꽂아줘요.
             </p>
           </article>
 
           <article class="loop-card">
             <div class="loop-step">02</div>
             <div class="loop-icon-wrap gold">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9" />
-                <path d="M12 7v10M9 10h5a2 2 0 1 1 0 4H9" />
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v3m0 12v3M4.2 7.5l2.6 1.5m10.4 6 2.6 1.5M4.2 16.5l2.6-1.5m10.4-6 2.6-1.5" />
+                <circle cx="12" cy="12" r="4" />
               </svg>
             </div>
-            <h3 data-i18n="loop2Title">할 일마다 +10 EXP · +10P</h3>
+            <h3 data-i18n="loop2Title">살아 움직이는 수채화 펫 성장</h3>
             <p data-i18n="loop2Desc">
-              일정을 완료할 때마다 경험치와 포인트가 즉시 쌓이고, 매일 첫 접속 시 <strong>출석 +20P</strong>와
-              연속 접속 기록이 유지돼요.
+              할 일 완료마다 <strong>+10 EXP · +10P</strong>, 매일 첫 출석 <strong>+20P</strong>.
+              숨쉬고 마우스를 따라보며 상황에 따라 표정이 바뀌는 수채화 펫이 단계 업 순간 반짝이며 자라요.
             </p>
           </article>
 
           <article class="loop-card">
             <div class="loop-step">03</div>
             <div class="loop-icon-wrap coral">
-              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="25" height="25" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" />
               </svg>
             </div>
-            <h3 data-i18n="loop3Title">내 방 꾸미기 & 펫 꾸미기</h3>
+            <h3 data-i18n="loop3Title">수채화 가구 & 장신구 꾸미기</h3>
             <p data-i18n="loop3Desc">
-              모은 포인트로 털실 공, 쿠션, 화분, 러그부터 목걸이·모자·옷까지 <strong>실시간 미리보기</strong> 후
-              배치하며 나만의 방을 완성하세요.
+              모은 포인트로 우드 침대, 캣타워, 화분, 러그부터 왕관·베레모·스카프까지
+              <strong>실시간 미리보기</strong>로 확인하고 배치해 나만의 아늑한 방을 완성하세요.
             </p>
           </article>
         </div>
@@ -719,9 +678,9 @@
     <section class="final-cta-section">
       <div class="container">
         <div class="final-cta-card">
-          <img src="assets/logo.png" alt="플래닝펫 강아지" class="final-pet-img" width="76" height="76" />
-          <h2 data-i18n="finalTitle">오늘 끝낼 첫 일정을 콩이가 기다리고 있어요.</h2>
-          <p data-i18n="finalDesc">10초 만에 설치하고, 지금 바로 나만의 반려동물을 만나보세요.</p>
+          <img src="assets/logo.png" alt="플래닝펫 수채화 고양이 아이콘" class="final-pet-img" width="82" height="82" />
+          <h2 data-i18n="finalTitle">오늘 끝낼 첫 일정을 나비와 콩이가 기다리고 있어요.</h2>
+          <p data-i18n="finalDesc">10초 만에 설치하고, 차분한 내 책상 위 반려동물을 만나보세요.</p>
           <a
             class="btn-download-primary btn-final"
             data-download-trigger="auto"
@@ -775,7 +734,9 @@
   <div class="modal-backdrop" id="download-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
       <button type="button" class="modal-close" id="modal-close" aria-label="닫기">×</button>
-      <div class="modal-hero-badge">🐾</div>
+      <div class="modal-hero-badge">
+        <img src="assets/logo.png" alt="" width="48" height="48" />
+      </div>
       <h3 id="modal-title" data-i18n="modalTitle">다운로드가 시작되었어요!</h3>
       <p class="modal-file-line" id="modal-file-line">PlanningPet-1.0.1.dmg 받는 중...</p>
 
