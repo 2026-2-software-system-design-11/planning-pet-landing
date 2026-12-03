@@ -15,22 +15,22 @@
 
   // Verified fallback release metadata (auto-upgrades via GitHub Releases API)
   const releaseState = {
-    version: "v1.0.1",
+    version: "v1.0.2",
     assets: {
       mac: {
-        name: "PlanningPet-1.0.1.dmg",
-        size: 80075450,
-        url: `https://github.com/${REPO}/releases/download/v1.0.1/PlanningPet-1.0.1.dmg`,
+        name: "PlanningPet-1.0.2.dmg",
+        size: 89568376,
+        url: `https://github.com/${REPO}/releases/download/v1.0.2/PlanningPet-1.0.2.dmg`,
       },
       win: {
-        name: "PlanningPet-1.0.1.msi",
-        size: 77116606,
-        url: `https://github.com/${REPO}/releases/download/v1.0.1/PlanningPet-1.0.1.msi`,
+        name: "PlanningPet-1.0.2.msi",
+        size: 84583614,
+        url: `https://github.com/${REPO}/releases/download/v1.0.2/PlanningPet-1.0.2.msi`,
       },
       jar: {
         name: "planning-pet-app.jar",
-        size: 20444511,
-        url: `https://github.com/${REPO}/releases/download/v1.0.1/planning-pet-app.jar`,
+        size: 27975280,
+        url: `https://github.com/${REPO}/releases/download/v1.0.2/planning-pet-app.jar`,
       },
     },
   };

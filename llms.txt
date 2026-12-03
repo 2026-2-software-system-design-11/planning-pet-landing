@@ -3,7 +3,7 @@
 > 할 일을 끝낼 때마다 경험치와 포인트를 받아 살아 움직이는 수채화 강아지·고양이를 키우는 웜 미니멀 데스크톱 일정 관리 앱. macOS(Apple 칩)와 Windows 설치 파일, 그 밖의 운영체제용 jar 파일을 무료로 받을 수 있다.
 
 - 사이트: https://planningpet.pages.dev/
-- 현재 버전: 1.0.1
+- 현재 버전: 1.0.2
 - 가격: 무료
 - 언어: 한국어
 
@@ -20,9 +20,9 @@
 
 ## 다운로드
 
-- macOS(Apple 칩): https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/PlanningPet-1.0.1.dmg
-- Windows: https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/PlanningPet-1.0.1.msi
-- 그 밖의 운영체제와 Intel Mac(JDK 21 필요): https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.1/planning-pet-app.jar
+- macOS(Apple 칩): https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.2/PlanningPet-1.0.2.dmg
+- Windows: https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.2/PlanningPet-1.0.2.msi
+- 그 밖의 운영체제와 Intel Mac(JDK 21 필요): https://github.com/2026-2-software-system-design-11/planning-pet-app/releases/download/v1.0.2/planning-pet-app.jar
 
 ## 설치할 때
 
