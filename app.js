@@ -51,8 +51,8 @@
       navDownload: "설치 파일",
       headerCta: "무료 다운로드",
       heroBadge: "100% 무료 · Java 내장 · 로그인 없음",
-      heroTitleLine1: "할 일 하나 끝낼 때마다,",
-      heroTitleLine2: "책상 위 펫이 자란다.",
+      heroTitleLine1: "펫이 짜주는",
+      heroTitleLine2: "자동 시간표",
       heroDesc:
         "눈이 편안한 <strong>웜 미니멀 데스크</strong> 플래너. <em>“내일 오후 3시 회의”</em>처럼 적어 바로 등록하고, 할 일을 끝낼 때마다 살아 움직이는 <strong>수채화 강아지·고양이</strong>와 <strong>나만의 방</strong>을 키워보세요.",
       otherOsLabel: "다른 OS:",
@@ -199,8 +199,8 @@
       navDownload: "Downloads",
       headerCta: "Free Download",
       heroBadge: "100% Free · Java Bundled · No Account",
-      heroTitleLine1: "Check off one task.",
-      heroTitleLine2: "Watch your desk pet grow.",
+      heroTitleLine1: "Your desk pet",
+      heroTitleLine2: "plans your day.",
       heroDesc:
         "A calm <strong>Warm Minimal Desk</strong> planner. Type naturally like <em>“Tomorrow 3pm team sync”</em>, auto-place tasks into open slots, and raise a living <strong>watercolor puppy or kitten</strong> in your own room.",
       otherOsLabel: "Other OS:",
