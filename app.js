@@ -14,24 +14,24 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Verified fallback release metadata (auto-upgrades via GitHub Releases API)
-  const ASSET_VER = "1.0.2";
+  const ASSET_VER = "1.0.3";
   const releaseState = {
-    version: "v1.0.2",
+    version: "v1.0.3",
     assets: {
       mac: {
-        name: "PlanningPet-1.0.2.dmg",
-        size: 89568376,
-        url: `https://github.com/${REPO}/releases/download/v1.0.2/PlanningPet-1.0.2.dmg`,
+        name: "PlanningPet-1.0.3.dmg",
+        size: 89665480,
+        url: `https://github.com/${REPO}/releases/download/v1.0.3/PlanningPet-1.0.3.dmg`,
       },
       win: {
-        name: "PlanningPet-1.0.2.msi",
-        size: 84583614,
-        url: `https://github.com/${REPO}/releases/download/v1.0.2/PlanningPet-1.0.2.msi`,
+        name: "PlanningPet-1.0.3.msi",
+        size: 84661438,
+        url: `https://github.com/${REPO}/releases/download/v1.0.3/PlanningPet-1.0.3.msi`,
       },
       jar: {
         name: "planning-pet-app.jar",
-        size: 27975280,
-        url: `https://github.com/${REPO}/releases/download/v1.0.2/planning-pet-app.jar`,
+        size: 28054370,
+        url: `https://github.com/${REPO}/releases/download/v1.0.3/planning-pet-app.jar`,
       },
     },
   };
