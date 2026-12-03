@@ -14,6 +14,7 @@
     window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Verified fallback release metadata (auto-upgrades via GitHub Releases API)
+  const ASSET_VER = "1.0.2";
   const releaseState = {
     version: "v1.0.2",
     assets: {
@@ -868,8 +869,9 @@
   // 4. Real App Screenshot Showcase Tabs (OS-Aware Shortcuts Inside Shots)
   // ========================================================================
   function screenAsset(screenKey) {
-    if (screenKey === "pick") return "assets/pick.webp";
-    return currentOS === "mac" ? `assets/${screenKey}.webp` : `assets/${screenKey}-win.webp`;
+    if (screenKey === "pick") return `assets/pick.webp?v=${ASSET_VER}`;
+    const file = currentOS === "mac" ? `${screenKey}.webp` : `${screenKey}-win.webp`;
+    return `assets/${file}?v=${ASSET_VER}`;
   }
 
   ["home", "schedule", "room", "stats", "pick"].forEach((key) => {
