@@ -76,7 +76,7 @@
       previewEyebrow: "실제 데스크톱 앱 화면",
       previewTitle: "웜 미니멀 데스크로 새로워진 플래닝펫",
       previewDesc:
-        "눈이 편안한 아이보리 종이 톤, 단축키(⌘K · ⌘N · ⌘1–5), 살아 움직이는 수채화 펫까지 다섯 가지 실제 화면으로 확인하세요.",
+        "눈이 편안한 아이보리 종이 톤, 단축키({mod}K · {mod}N · {mod}1–5), 살아 움직이는 수채화 펫까지 다섯 가지 실제 화면으로 확인하세요.",
       tabHome: "홈 대시보드",
       tabSchedule: "주간 시간표 & 자동배치",
       tabRoom: "나의 방 & 꾸미기",
@@ -150,7 +150,7 @@
         home: {
           title: "플래닝펫 — 홈 대시보드",
           caption:
-            "남은 할 일 요약, 원클릭 필터(전체·미완료·마감 임박), 15/30/60분 시간 칩과 자연어 빠른 추가(⌘K)로 오늘 계획을 3초 만에 정리하세요.",
+            "남은 할 일 요약, 원클릭 필터(전체·미완료·마감 임박), 15/30/60분 시간 칩과 자연어 빠른 추가({mod}K)로 오늘 계획을 3초 만에 정리하세요.",
         },
         schedule: {
           title: "플래닝펫 — 주간 시간표 & 자동 배치",
@@ -224,7 +224,7 @@
       previewEyebrow: "Real Desktop App",
       previewTitle: "Redesigned as a Warm Minimal Desk workspace",
       previewDesc:
-        "Soft ivory paper cards, global shortcuts (⌘K · ⌘N · ⌘1–5), and living watercolor pets across five real desktop screens.",
+        "Soft ivory paper cards, global shortcuts ({mod}K · {mod}N · {mod}1–5), and living watercolor pets across five real desktop screens.",
       tabHome: "Home Dashboard",
       tabSchedule: "Weekly Auto-Schedule",
       tabRoom: "My Room & Shop",
@@ -298,7 +298,7 @@
         home: {
           title: "Planning Pet — Home Dashboard",
           caption:
-            "Warm Minimal Desk home with remaining task summary, quick filters (All / Active / Due Soon), 15/30/60m chips, and natural-language quick add (⌘K).",
+            "Warm Minimal Desk home with remaining task summary, quick filters (All / Active / Due Soon), 15/30/60m chips, and natural-language quick add ({mod}K).",
         },
         schedule: {
           title: "Planning Pet — Weekly Timetable & Auto-Place",
@@ -369,6 +369,14 @@
   function formatBytes(bytes) {
     if (!bytes) return "";
     return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  }
+
+  function shortcutMod() {
+    return currentOS === "mac" ? "⌘" : "Ctrl+";
+  }
+
+  function formatCopy(str) {
+    return typeof str === "string" ? str.replace(/\{mod\}/g, shortcutMod()) : str;
   }
 
   // ========================================================================
@@ -857,19 +865,16 @@
   }
 
   // ========================================================================
-  // 4. Real App Screenshot Showcase Tabs
+  // 4. Real App Screenshot Showcase Tabs (OS-Aware Shortcuts Inside Shots)
   // ========================================================================
-  const SCREEN_ASSETS = {
-    home: "assets/home.webp",
-    schedule: "assets/schedule.webp",
-    room: "assets/room.webp",
-    stats: "assets/stats.webp",
-    pick: "assets/pick.webp",
-  };
+  function screenAsset(screenKey) {
+    if (screenKey === "pick") return "assets/pick.webp";
+    return currentOS === "mac" ? `assets/${screenKey}.webp` : `assets/${screenKey}-win.webp`;
+  }
 
-  Object.values(SCREEN_ASSETS).forEach((src) => {
+  ["home", "schedule", "room", "stats", "pick"].forEach((key) => {
     const img = new Image();
-    img.src = src;
+    img.src = screenAsset(key);
   });
 
   const showcaseImg = document.getElementById("showcase-img");
@@ -879,7 +884,7 @@
   function setScreen(screenKey, animate = true) {
     currentScreen = screenKey;
     const screenCopy = I18N[currentLang].screens[screenKey];
-    const src = SCREEN_ASSETS[screenKey];
+    const src = screenAsset(screenKey);
 
     document.querySelectorAll(".screen-tab").forEach((tab) => {
       const active = tab.dataset.screen === screenKey;
@@ -887,8 +892,8 @@
       tab.setAttribute("aria-selected", String(active));
     });
 
-    if (windowTitle) windowTitle.textContent = screenCopy.title;
-    if (showcaseCaption) showcaseCaption.textContent = screenCopy.caption;
+    if (windowTitle) windowTitle.textContent = formatCopy(screenCopy.title);
+    if (showcaseCaption) showcaseCaption.textContent = formatCopy(screenCopy.caption);
 
     if (showcaseImg && showcaseImg.getAttribute("src") !== src) {
       if (animate && !REDUCE_MOTION) {
@@ -977,7 +982,7 @@
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
       if (key && dict[key] !== undefined) {
-        el.innerHTML = dict[key];
+        el.innerHTML = formatCopy(dict[key]);
       }
     });
 
@@ -1015,8 +1020,6 @@
   }
 
   // Initial Boot
-  updateDownloadUI();
-  renderPetPlayground();
-  setScreen("home", false);
+  applyLanguage(currentLang);
   syncLatestRelease();
 })();
